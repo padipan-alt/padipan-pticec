@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เรียนรู้การสร้างฟอร์ม HTML กับครูเจอา</title>
+    <!-- โหลด Tailwind CSS สำหรับตกแต่งหน้าเว็บให้สวยงาม -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ภาษาไทย Sarabun และ Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+        code, pre {
+            font-family: 'Fira Code', monospace;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- แถบเมนูนำทาง (Navbar) -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center text-white font-heading font-bold text-xl shadow-md">
+                        JR
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-lg text-slate-900 block leading-none">ห้องเรียนครูเจอา</span>
+                        <span class="text-xs text-indigo-600 font-medium">Web Development Basics</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+                    <a href="#intro" class="hover:text-indigo-600 transition">1. โครงสร้างหลัก</a>
+                    <a href="#elements" class="hover:text-indigo-600 transition">2. แท็กที่พบบ่อย</a>
+                    <a href="#playground" class="hover:text-indigo-600 transition">3. ทดลอง & โค้ด HTML</a>
+                    <a href="#quiz" class="hover:text-indigo-600 transition">4. แบบทดสอบ</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ส่วนหัว (Hero Section) -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-800 to-blue-900 text-white py-16 sm:py-24">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-sm font-medium mb-4">
+                🎓 บทเรียน HTML สำหรับผู้เริ่มต้น
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-6 leading-tight">
+                การสร้างฟอร์มในภาษา HTML <br class="hidden sm:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-yellow-200">เรียนรู้กับครูเจอา</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg sm:text-xl text-indigo-100 mb-8 leading-relaxed">
+                เข้าใจหลักการรับข้อมูลจากผู้ใช้งานบนเว็บไซต์ ตั้งแต่พื้นฐานแท็ก &lt;form&gt; ไปจนถึงการเขียนโค้ด HTML ล้วนๆ เพื่อนำไปฝึกฝนด้วยตัวเอง
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#playground" class="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading font-semibold shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5">
+                    ดูตัวอย่างโค้ด HTML ล้วนๆ 🚀
+                </a>
+                <a href="#intro" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-heading font-medium transition">
+                    เริ่มอ่านบทเรียน 📖
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- เนื้อหาหลัก -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <!-- บทที่ 1: โครงสร้างหลัก -->
+        <section id="intro" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-heading font-bold">1</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">โครงสร้างหลักของฟอร์ม (&lt;form&gt;)</h2>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <p class="text-lg text-slate-700 leading-relaxed">
+                    ฟอร์มบนเว็บไซต์เปรียบเสมือน <strong>"กระดาษใบสมัคร"</strong> ที่ให้ผู้ใช้งานกรอกข้อมูล การสร้างฟอร์มทุกครั้งในภาษา HTML เราต้องครอบองค์ประกอบทั้งหมดด้วยแท็ก <code class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-semibold">&lt;form&gt;</code> และ <code class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-semibold">&lt;/form&gt;</code> โดยมี Attribute สำคัญ 2 ตัวคือ:
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 rounded-md bg-blue-100 text-blue-800 font-mono text-sm font-bold">action="..."</span>
+                            <h3 class="font-bold text-slate-900">ปลายทางข้อมูล</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            ระบุชื่อไฟล์หรือ URL ปลายทางที่จะรับข้อมูลจากฟอร์มไปประมวลผลต่อ เช่น <code class="text-slate-800 font-semibold">register.php</code> หรือ <code class="text-slate-800 font-semibold">save.html</code>
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-mono text-sm font-bold">method="GET | POST"</span>
+                            <h3 class="font-bold text-slate-900">วิธีการส่งข้อมูล</h3>
+                        </div>
+                        <ul class="text-slate-600 text-sm space-y-1.5 list-disc list-inside">
+                            <li><strong>GET:</strong> ส่งข้อมูลต่อท้าย URL (เหมาะกับการค้นหา)</li>
+                            <li><strong>POST:</strong> ส่งข้อมูลซ่อนไว้เบื้องหลัง (ปลอดภัย เหมาะกับรหัสผ่าน)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ตัวอย่างโค้ดโครงสร้าง -->
+                <div class="bg-slate-900 rounded-xl p-4 sm:p-5 text-slate-100 overflow-x-auto">
+                    <div class="text-xs text-slate-400 mb-2 font-mono">// โครงสร้างพื้นฐานของแท็ก form (HTML)</div>
+                    <pre class="text-sm leading-relaxed"><code>&lt;form action="process.php" method="POST"&gt;
+    &lt;!-- ช่องกรอกข้อมูลต่างๆ จะอยู่ภายในแท็กนี้ --&gt;
+&lt;/form&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- บทที่ 2: องค์ประกอบพื้นฐาน -->
+        <section id="elements" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-heading font-bold">2</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">แท็ก HTML พื้นฐานที่ใช้สร้างฟอร์ม</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="inline-block px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-mono text-sm font-bold mb-3">&lt;label&gt;</div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">ป้ายกำกับข้อมูล</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        ใช้บอกผู้ใช้ว่าช่องนี้ให้กรอกอะไร แนะนำให้ใช้คู่กับ <code class="text-indigo-600">for="..."</code> ที่ตรงกับ <code class="text-indigo-600">id</code> ของช่องกรอก เพื่อให้คลิกที่ข้อความแล้วเคอร์เซอร์เด้งเข้าช่องทันที
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="inline-block px-3 py-1 rounded-lg bg-blue-50 text-blue-700 font-mono text-sm font-bold mb-3">&lt;input type="..."&gt;</div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">ช่องรับข้อมูลสารพัดประโยชน์</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        เปลี่ยนรูปแบบได้ตามค่า <code class="text-blue-600">type</code> เช่น <code class="bg-slate-100 px-1 rounded">text</code> (ข้อความ), <code class="bg-slate-100 px-1 rounded">password</code> (รหัสผ่าน), <code class="bg-slate-100 px-1 rounded">email</code> (อีเมล), <code class="bg-slate-100 px-1 rounded">date</code> (วันที่)
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="inline-block px-3 py-1 rounded-lg bg-purple-50 text-purple-700 font-mono text-sm font-bold mb-3">radio &amp; checkbox</div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">ตัวเลือกแบบติ๊ก</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        <code class="text-purple-600 font-semibold">type="radio"</code> วงกลมเลือกได้ข้อเดียว (ต้องตั้ง <code class="bg-slate-100 px-1 rounded">name</code> เหมือนกัน)<br>
+                        <code class="text-purple-600 font-semibold">type="checkbox"</code> สี่เหลี่ยมเลือกได้หลายข้อ
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="inline-block px-3 py-1 rounded-lg bg-amber-50 text-amber-700 font-mono text-sm font-bold mb-3">&lt;textarea&gt;</div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">กล่องข้อความหลายบรรทัด</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        เหมาะสำหรับให้ผู้ใช้งานพิมพ์ข้อความยาวๆ เช่น ที่อยู่ในการจัดส่ง หรือข้อเสนอแนะ กำหนดขนาดด้วย <code class="bg-slate-100 px-1 rounded">rows</code> และ <code class="bg-slate-100 px-1 rounded">cols</code>
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="inline-block px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-mono text-sm font-bold mb-3">&lt;select&gt; &amp; &lt;option&gt;</div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">ตัวเลือกแบบ Dropdown</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        สร้างรายการแบบกดเลื่อนลง ช่วยประหยัดพื้นที่หน้าจอเมื่อมีตัวเลือกจำนวนมาก เช่น คำนำหน้าชื่อ หรือรายชื่อจังหวัด
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="inline-block px-3 py-1 rounded-lg bg-rose-50 text-rose-700 font-mono text-sm font-bold mb-3">&lt;button&gt;</div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">ปุ่มกดสั่งงาน</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        <code class="text-rose-600 font-semibold">type="submit"</code> กดเพื่อส่งข้อมูลในฟอร์ม<br>
+                        <code class="text-rose-600 font-semibold">type="reset"</code> กดเพื่อล้างข้อมูลทั้งหมดที่กรอกไว้
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- บทที่ 3: ทดลองกรอกฟอร์ม และ โค้ด HTML ล้วนสำหรับนักเรียน -->
+        <section id="playground" class="scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-heading font-bold">3</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">ตัวอย่างโค้ด HTML ล้วน (สำหรับนักเรียนฝึกเขียน)</h2>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">
+                    ✨ โค้ดฝั่งขวาเป็น HTML 100% ไม่มี CSS/JS ปน
+                </span>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- ฝั่งซ้าย: ตัวอย่างฟอร์มที่ตกแต่งแล้วให้เห็นภาพ -->
+                <div class="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200">
+                    <div class="border-b border-slate-100 pb-4 mb-6">
+                        <h3 class="text-xl font-bold text-slate-900">ตัวอย่างฟอร์มสมัครเรียน (ครูเจอา)</h3>
+                        <p class="text-sm text-slate-500 mt-1">ลองทดสอบกรอกข้อมูลและกดปุ่มส่งใบสมัครดูได้เลยครับ</p>
+                    </div>
+
+                    <form id="demoForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <!-- คำนำหน้า & ชื่อ-นามสกุล -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="prefix" class="block text-sm font-semibold text-slate-700 mb-1">คำนำหน้า</label>
+                                <select id="prefix" name="prefix" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="เด็กชาย">เด็กชาย</option>
+                                    <option value="เด็กหญิง">เด็กหญิง</option>
+                                    <option value="นาย">นาย</option>
+                                    <option value="นางสาว">นางสาว</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="fullname" class="block text-sm font-semibold text-slate-700 mb-1">ชื่อ - นามสกุล <span class="text-rose-500">*</span></label>
+                                <input type="text" id="fullname" name="fullname" placeholder="เช่น ด.ช. รักเรียน เขียนโค้ด" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                        </div>
+
+                        <!-- อีเมล -->
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-slate-700 mb-1">อีเมล <span class="text-rose-500">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="student@school.ac.th" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+
+                        <!-- รหัสผ่าน -->
+                        <div>
+                            <label for="password" class="block text-sm font-semibold text-slate-700 mb-1">ตั้งรหัสผ่าน <span class="text-rose-500">*</span></label>
+                            <input type="password" id="password" name="password" placeholder="••••••••" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+
+                        <!-- เพศ (Radio) -->
+                        <div>
+                            <span class="block text-sm font-semibold text-slate-700 mb-2">เพศ (เลือกได้ข้อเดียว)</span>
+                            <div class="flex gap-6">
+                                <label class="inline-flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="gender" value="ชาย" checked class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
+                                    <span class="text-sm text-slate-700">ชาย</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="gender" value="หญิง" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
+                                    <span class="text-sm text-slate-700">หญิง</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- ภาษาที่สนใจ (Checkbox) -->
+                        <div>
+                            <span class="block text-sm font-semibold text-slate-700 mb-2">วิชาที่สนใจเรียน (เลือกได้หลายข้อ)</span>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+                                    <input type="checkbox" name="skill" value="HTML" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
+                                    <span class="text-sm font-medium text-slate-700">HTML</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+                                    <input type="checkbox" name="skill" value="CSS" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
+                                    <span class="text-sm font-medium text-slate-700">CSS</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+                                    <input type="checkbox" name="skill" value="JavaScript" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
+                                    <span class="text-sm font-medium text-slate-700">JavaScript</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- ข้อความเพิ่มเติม (Textarea) -->
+                        <div>
+                            <label for="note" class="block text-sm font-semibold text-slate-700 mb-1">ข้อความถึงครูเจอา</label>
+                            <textarea id="note" name="note" rows="3" placeholder="เขียนทักทายครูเจอาได้ที่นี่..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                        </div>
+
+                        <!-- ปุ่มกด -->
+                        <div class="pt-2 flex items-center gap-3">
+                            <button type="submit" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-heading font-semibold py-2.5 px-4 rounded-xl shadow-sm transition cursor-pointer">
+                                ส่งใบสมัคร
+                            </button>
+                            <button type="reset" onclick="hideResult()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-heading font-medium py-2.5 px-4 rounded-xl transition cursor-pointer">
+                                ล้างข้อมูล
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- กล่องแสดงผลลัพธ์เมื่อกดส่งฟอร์ม -->
+                    <div id="submitResult" class="hidden mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm space-y-1">
+                        <div class="font-bold text-emerald-800 flex items-center gap-1.5">
+                            <span>✅</span> ส่งข้อมูลสำเร็จ! นี่คือข้อมูลที่ฟอร์มได้รับ:
+                        </div>
+                        <div id="resultContent" class="text-emerald-700 pl-6 pt-1 space-y-0.5"></div>
+                    </div>
+                </div>
+
+                <!-- ฝั่งขวา: โค้ด HTML ล้วนๆ สำหรับเด็กนักเรียนนำไปฝึกเขียน -->
+                <div class="lg:col-span-6 bg-slate-900 rounded-2xl shadow-lg overflow-hidden border border-slate-800 flex flex-col">
+                    <div class="flex items-center justify-between px-4 py-3 bg-slate-800/80 border-b border-slate-700">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            <span class="ml-2 text-xs font-mono text-slate-300">student_form.html (โค้ด HTML ล้วน)</span>
+                        </div>
+                        <button onclick="copyHtmlCode()" id="copyBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition cursor-pointer">
+                            <span id="copyIcon">📋</span>
+                            <span id="copyText">คัดลอกโค้ด HTML</span>
+                        </button>
+                    </div>
+                    
+                    <div class="p-4 bg-slate-800/40 border-b border-slate-800 text-xs text-amber-300">
+                        💡 <strong>คำแนะนำสำหรับนักเรียน:</strong> คัดลอกโค้ดด้านล่างนี้ไปวางในโปรแกรม VS Code หรือ Notepad แล้วบันทึกเป็นไฟล์ชื่อ <code class="bg-slate-800 px-1.5 py-0.5 rounded text-white">form.html</code> จากนั้นเปิดดูผลลัพธ์ในเบราว์เซอร์ได้เลย!
+                    </div>
+
+                    <div class="p-4 sm:p-5 overflow-x-auto max-h-[540px] overflow-y-auto">
+<pre id="pureHtmlCode" class="text-xs sm:text-sm text-slate-200 leading-relaxed font-mono"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="th"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;แบบฟอร์มสมัครเรียน - ครูเจอา&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h2&gt;แบบฟอร์มสมัครเรียนเขียนเว็บไซต์ (ครูเจอา)&lt;/h2&gt;
+
+    &lt;form action="#" method="POST"&gt;
+
+        &lt;!-- 1. คำนำหน้าชื่อ (Dropdown) --&gt;
+        &lt;label for="prefix"&gt;คำนำหน้าชื่อ:&lt;/label&gt;
+        &lt;select id="prefix" name="prefix"&gt;
+            &lt;option value="เด็กชาย"&gt;เด็กชาย&lt;/option&gt;
+            &lt;option value="เด็กหญิง"&gt;เด็กหญิง&lt;/option&gt;
+            &lt;option value="นาย"&gt;นาย&lt;/option&gt;
+            &lt;option value="นางสาว"&gt;นางสาว&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;!-- 2. ชื่อ-นามสกุล (Text) --&gt;
+        &lt;label for="fullname"&gt;ชื่อ - นามสกุล:&lt;/label&gt;
+        &lt;input type="text" id="fullname" name="fullname" placeholder="กรอกชื่อและนามสกุล" required&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;!-- 3. อีเมล (Email) --&gt;
+        &lt;label for="email"&gt;อีเมล:&lt;/label&gt;
+        &lt;input type="email" id="email" name="email" placeholder="student@school.ac.th" required&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;!-- 4. รหัสผ่าน (Password) --&gt;
+        &lt;label for="password"&gt;ตั้งรหัสผ่าน:&lt;/label&gt;
+        &lt;input type="password" id="password" name="password" required&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;!-- 5. เพศ (Radio - เลือกได้ข้อเดียว) --&gt;
+        &lt;label&gt;เพศ:&lt;/label&gt;
+        &lt;input type="radio" id="male" name="gender" value="ชาย" checked&gt;
+        &lt;label for="male"&gt;ชาย&lt;/label&gt;
+
+        &lt;input type="radio" id="female" name="gender" value="หญิง"&gt;
+        &lt;label for="female"&gt;หญิง&lt;/label&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;!-- 6. วิชาที่สนใจ (Checkbox - เลือกได้หลายข้อ) --&gt;
+        &lt;label&gt;วิชาที่สนใจเรียน:&lt;/label&gt;&lt;br&gt;
+        &lt;input type="checkbox" id="html" name="skill" value="HTML" checked&gt;
+        &lt;label for="html"&gt;HTML&lt;/label&gt;&lt;br&gt;
+
+        &lt;input type="checkbox" id="css" name="skill" value="CSS"&gt;
+        &lt;label for="css"&gt;CSS&lt;/label&gt;&lt;br&gt;
+
+        &lt;input type="checkbox" id="js" name="skill" value="JavaScript"&gt;
+        &lt;label for="js"&gt;JavaScript&lt;/label&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;!-- 7. ข้อความเพิ่มเติม (Textarea) --&gt;
+        &lt;label for="note"&gt;ข้อความถึงครูเจอา:&lt;/label&gt;&lt;br&gt;
+        &lt;textarea id="note" name="note" rows="4" cols="40" placeholder="เขียนทักทายครูเจอา..."&gt;&lt;/textarea&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;!-- 8. ปุ่มกดส่งข้อมูล และ ล้างข้อมูล --&gt;
+        &lt;button type="submit"&gt;ส่งใบสมัคร&lt;/button&gt;
+        &lt;button type="reset"&gt;ล้างข้อมูล&lt;/button&gt;
+
+    &lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- บทที่ 4: แบบทดสอบสั้นๆ -->
+        <section id="quiz" class="scroll-mt-24">
+            <div class="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-2xl p-6 sm:p-8 border border-indigo-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-heading font-bold">4</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">ทบทวนความรู้กับครูเจอา</h2>
+                </div>
+                <p class="text-slate-700 font-medium mb-4">
+                    คำถาม: หากต้องการสร้างตัวเลือกแบบ <strong>"เลือกได้เพียงข้อเดียวเท่านั้น"</strong> เช่น การเลือกเพศ เราต้องใช้แท็ก <code class="bg-white px-2 py-0.5 rounded border border-indigo-200 text-indigo-700">&lt;input&gt;</code> ที่มีค่า <code class="bg-white px-2 py-0.5 rounded border border-indigo-200 text-indigo-700">type</code> เป็นอะไร?
+                </p>
+                
+                <div class="grid sm:grid-cols-3 gap-3" id="quizOptions">
+                    <button onclick="checkQuiz(this, false)" class="p-3.5 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 text-left text-sm font-mono font-semibold text-slate-700 transition cursor-pointer">
+                        A. type="checkbox"
+                    </button>
+                    <button onclick="checkQuiz(this, true)" class="p-3.5 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 text-left text-sm font-mono font-semibold text-slate-700 transition cursor-pointer">
+                        B. type="radio"
+                    </button>
+                    <button onclick="checkQuiz(this, false)" class="p-3.5 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 text-left text-sm font-mono font-semibold text-slate-700 transition cursor-pointer">
+                        C. type="select"
+                    </button>
+                </div>
+                <p id="quizFeedback" class="hidden mt-4 text-sm font-semibold"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ส่วนท้าย (Footer) -->
+    <footer class="bg-white border-t border-slate-200 py-8 mt-12">
+        <div class="max-w-5xl mx-auto px-4 text-center text-slate-500 text-sm">
+            <p class="font-heading font-semibold text-slate-700 mb-1">ห้องเรียนเขียนเว็บไซต์กับครูเจอา</p>
+            <p>สื่อการเรียนรู้พื้นฐานภาษา HTML สำหรับนักเรียนและผู้เริ่มต้นทุกคน</p>
+        </div>
+    </footer>
+
+    <!-- สคริปต์การทำงานของหน้าเว็บเรียนรู้ (คัดลอกโค้ด, ทดลองฟอร์ม, แบบทดสอบ) -->
+    <script>
+        // ฟังก์ชันคัดลอกโค้ด HTML ล้วนไปให้นักเรียนใช้งาน
+        function copyHtmlCode() {
+            const codeElement = document.getElementById('pureHtmlCode');
+            const textToCopy = codeElement.innerText;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            const copyBtn = document.getElementById('copyBtn');
+            const copyIcon = document.getElementById('copyIcon');
+            const copyText = document.getElementById('copyText');
+
+            copyBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-500');
+            copyBtn.classList.add('bg-emerald-600');
+            copyIcon.textContent = '✅';
+            copyText.textContent = 'คัดลอกโค้ด HTML แล้ว!';
+
+            setTimeout(() => {
+                copyBtn.classList.add('bg-indigo-600', 'hover:bg-indigo-500');
+                copyBtn.classList.remove('bg-emerald-600');
+                copyIcon.textContent = '📋';
+                copyText.textContent = 'คัดลอกโค้ด HTML';
+            }, 2500);
+        }
+
+        // ฟังก์ชันจำลองการส่งฟอร์ม
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const prefix = document.getElementById('prefix').value;
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const gender = document.querySelector('input[name="gender"]:checked')?.value || '-';
+            
+            const skillCheckboxes = document.querySelectorAll('input[name="skill"]:checked');
+            const skills = Array.from(skillCheckboxes).map(cb => cb.value).join(', ') || 'ไม่ได้เลือก';
+            const note = document.getElementById('note').value || '-';
+
+            const resultBox = document.getElementById('submitResult');
+            const resultContent = document.getElementById('resultContent');
+
+            resultContent.innerHTML = `
+                <p><strong>ผู้สมัคร:</strong> ${prefix}${fullname}</p>
+                <p><strong>อีเมล:</strong> ${email}</p>
+                <p><strong>เพศ:</strong> ${gender}</p>
+                <p><strong>วิชาที่สนใจ:</strong> ${skills}</p>
+                <p><strong>ข้อความ:</strong> ${note}</p>
+            `;
+            resultBox.classList.remove('hidden');
+        }
+
+        function hideResult() {
+            document.getElementById('submitResult').classList.add('hidden');
+        }
+
+        // ฟังก์ชันตรวจคำตอบแบบทดสอบ
+        function checkQuiz(button, isCorrect) {
+            const buttons = document.querySelectorAll('#quizOptions button');
+            const feedback = document.getElementById('quizFeedback');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-500', 'text-rose-900');
+                btn.classList.add('bg-white', 'border-slate-200');
+            });
+
+            feedback.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+
+            if (isCorrect) {
+                button.classList.remove('bg-white', 'border-slate-200');
+                button.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                feedback.textContent = '🎉 ถูกต้องครับ! type="radio" ใช้สำหรับตัวเลือกที่เลือกได้เพียง 1 ข้อครับ';
+                feedback.classList.add('text-emerald-700');
+            } else {
+                button.classList.remove('bg-white', 'border-slate-200');
+                button.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                feedback.textContent = '❌ ยังไม่ถูกนะครับ ลองทบทวนในหัวข้อที่ 2 แล้วเลือกใหม่อีกครั้งครับ!';
+                feedback.classList.add('text-rose-600');
+            }
+        }
+    </script>
+</body>
+</html>
