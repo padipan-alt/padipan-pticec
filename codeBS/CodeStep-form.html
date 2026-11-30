@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeStep - เรียนเขียนโค้ด HTML & CSS เข้าใจง่าย</title>
+  <!-- นำเข้า Tailwind CSS สำหรับตกแต่งหน้าเว็บให้สวยงามและรองรับทุกหน้าจอ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- นำเข้าฟอนต์ภาษาไทย Prompt และฟอนต์สำหรับโค้ด JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      scroll-behavior: smooth;
+    }
+    code, pre, textarea.code-editor {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* ปรับแต่งแถบเลื่อน (Scrollbar) ให้สวยงาม */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- แถบเมนูด้านบน (Navbar) -->
+  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- โลโก้เว็บไซต์ -->
+        <div class="flex items-center gap-2">
+          <div class="bg-indigo-600 text-white p-2 rounded-xl font-bold text-lg shadow-sm">
+            &lt;/&gt;
+          </div>
+          <span class="font-bold text-xl tracking-tight text-slate-900">Code<span class="text-indigo-600">Step</span></span>
+        </div>
+
+        <!-- ลิงก์นำทางสำหรับหน้าจอใหญ่ -->
+        <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+          <a href="#intro" class="hover:text-indigo-600 transition">โครงสร้างพื้นฐาน</a>
+          <a href="#tags" class="hover:text-indigo-600 transition">คลังคำศัพท์แท็ก HTML</a>
+          <a href="#form-guide" class="hover:text-indigo-600 transition">เจาะลึกโค้ดฟอร์ม</a>
+          <a href="#playground" class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full hover:bg-indigo-100 transition">ทดลองเขียนโค้ด</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ส่วนหัวข้อหลัก (Hero Section) -->
+  <header class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-blue-900 text-white py-16 sm:py-24 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-indigo-500/30 border border-indigo-400/30 text-indigo-100 text-xs sm:text-sm font-medium px-4 py-1.5 rounded-full mb-6">
+        บทเรียนสำหรับผู้เริ่มต้น 100%
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold leading-tight mb-6">
+        เข้าใจการเขียนเว็บไซต์ด้วย <span class="text-amber-300">HTML</span> แบบจับมือทำ
+      </h1>
+      <p class="text-indigo-100 text-base sm:text-lg max-w-2xl mx-auto mb-8 font-light leading-relaxed">
+        เรียนรู้ความหมายของแต่ละแท็ก (Tag) หน้าที่การทำงาน การสร้างแบบฟอร์มรับข้อมูล และทดลองเขียนโค้ดจริงได้ทันทีโดยไม่ต้องติดตั้งโปรแกรมใดๆ
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#tags" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold px-6 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+          เริ่มเรียนรู้แท็ก HTML
+        </a>
+        <a href="#playground" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium px-6 py-3.5 rounded-xl transition">
+          ลองเขียนโค้ดเลย
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+    <!-- บทที่ 1: โครงสร้างพื้นฐานของ HTML -->
+    <section id="intro" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="bg-indigo-600 text-white w-8 h-8 rounded-lg flex items-center justify-center font-bold">1</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">โครงสร้างพื้นฐานของหน้าเว็บ (HTML Anatomy)</h2>
+      </div>
+      <p class="text-slate-600 mb-6 leading-relaxed">
+        <strong>HTML (HyperText Markup Language)</strong> เปรียบเสมือน "โครงกระดูก" ของเว็บไซต์ โดยจะใช้สิ่งที่เรียกว่า <strong>แท็ก (Tag)</strong> ครอบเนื้อหาเพื่อบอกเบราว์เซอร์ว่าส่วนนี้คือหัวข้อ ย่อหน้า หรือปุ่มกด
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <!-- กล่องแสดงโค้ดตัวอย่าง -->
+        <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-lg border border-slate-800">
+          <div class="bg-slate-800 px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <span class="text-slate-400 text-xs ml-2 font-mono">index.html</span>
+            </div>
+            <button onclick="copySampleCode('basic-code', this)" class="text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1 rounded-md transition">
+              คัดลอกโค้ด
+            </button>
+          </div>
+          <pre id="basic-code" class="p-5 text-sm text-slate-100 overflow-x-auto leading-relaxed"><code><span class="text-slate-400">&lt;!DOCTYPE html&gt;</span>
+<span class="text-rose-400">&lt;html</span> <span class="text-amber-300">lang</span>=<span class="text-emerald-300">"th"</span><span class="text-rose-400">&gt;</span>
+  <span class="text-rose-400">&lt;head&gt;</span>
+    <span class="text-rose-400">&lt;meta</span> <span class="text-amber-300">charset</span>=<span class="text-emerald-300">"UTF-8"</span><span class="text-rose-400">&gt;</span>
+    <span class="text-rose-400">&lt;title&gt;</span>ชื่อหน้าเว็บของเรา<span class="text-rose-400">&lt;/title&gt;</span>
+  <span class="text-rose-400">&lt;/head&gt;</span>
+  <span class="text-rose-400">&lt;body&gt;</span>
+    <span class="text-rose-400">&lt;h1&gt;</span>สวัสดีชาวโลก!<span class="text-rose-400">&lt;/h1&gt;</span>
+    <span class="text-rose-400">&lt;p&gt;</span>นี่คือย่อหน้าแรกของฉัน<span class="text-rose-400">&lt;/p&gt;</span>
+  <span class="text-rose-400">&lt;/body&gt;</span>
+<span class="text-rose-400">&lt;/html&gt;</span></code></pre>
+        </div>
+
+        <!-- คำอธิบายทีละบรรทัด -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <h3 class="font-semibold text-lg text-slate-900 border-b pb-2">คำอธิบายแต่ละส่วน</h3>
+          <div class="space-y-3 text-sm">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+              <code class="text-indigo-600 font-bold">&lt;!DOCTYPE html&gt;</code>
+              <p class="text-slate-600 mt-1">ประกาศบอกเบราว์เซอร์ว่าไฟล์นี้เขียนด้วยมาตรฐาน <strong>HTML5</strong> เวอร์ชันล่าสุด</p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+              <code class="text-indigo-600 font-bold">&lt;html lang="th"&gt; ... &lt;/html&gt;</code>
+              <p class="text-slate-600 mt-1">แท็กหลักที่ครอบโค้ดทั้งหมดของหน้าเว็บ โดย <code class="text-amber-600">lang="th"</code> บอกว่าเนื้อหาหลักเป็นภาษาไทย</p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+              <code class="text-indigo-600 font-bold">&lt;head&gt; ... &lt;/head&gt;</code>
+              <p class="text-slate-600 mt-1">ส่วนหัวของเอกสาร เก็บข้อมูลตั้งค่าต่างๆ เช่น <code class="text-indigo-600">&lt;title&gt;</code> (ชื่อบนแท็บเบราว์เซอร์) ซึ่งจะไม่แสดงในพื้นที่เนื้อหาหลัก</p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+              <code class="text-indigo-600 font-bold">&lt;body&gt; ... &lt;/body&gt;</code>
+              <p class="text-slate-600 mt-1">ส่วนเนื้อหาหลักของเว็บไซต์ ทุกอย่างที่ผู้ใช้มองเห็นบนหน้าจอ (ข้อความ รูปภาพ ปุ่ม ฟอร์ม) จะอยู่ในแท็กนี้</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- บทที่ 2: คลังคำศัพท์แท็ก HTML ที่พบบ่อย -->
+    <section id="tags" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="bg-indigo-600 text-white w-8 h-8 rounded-lg flex items-center justify-center font-bold">2</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">คลังคำศัพท์แท็ก HTML ยอดนิยม</h2>
+        </div>
+
+        <!-- ปุ่มกรองหมวดหมู่แท็ก -->
+        <div class="flex flex-wrap gap-2" id="tag-filters">
+          <button onclick="filterTags('all')" class="filter-btn active bg-indigo-600 text-white px-4 py-1.5 rounded-full text-sm font-medium transition">ทั้งหมด</button>
+          <button onclick="filterTags('text')" class="filter-btn bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 px-4 py-1.5 rounded-full text-sm font-medium transition">ข้อความและหัวข้อ</button>
+          <button onclick="filterTags('layout')" class="filter-btn bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 px-4 py-1.5 rounded-full text-sm font-medium transition">จัดโครงสร้าง</button>
+          <button onclick="filterTags('form')" class="filter-btn bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 px-4 py-1.5 rounded-full text-sm font-medium transition">แบบฟอร์มรับข้อมูล</button>
+        </div>
+      </div>
+
+      <!-- ตารางการ์ดแสดงรายละเอียดแท็ก -->
+      <div id="tags-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- การ์ดจะถูกสร้างด้วย JavaScript ด้านล่าง -->
+      </div>
+    </section>
+
+    <!-- บทที่ 3: เจาะลึกโค้ดแบบฟอร์มติดต่อ (จากตัวอย่างของคุณ) -->
+    <section id="form-guide" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="bg-indigo-600 text-white w-8 h-8 rounded-lg flex items-center justify-center font-bold">3</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">เจาะลึกการทำงานของ "แบบฟอร์ม (Form)"</h2>
+      </div>
+      <p class="text-slate-600 mb-8">
+        แบบฟอร์มเป็นส่วนสำคัญที่ใช้รับข้อมูลจากผู้ใช้งาน มาดูกันว่าแต่ละแท็กในแบบฟอร์มติดต่อทำงานร่วมกันอย่างไร
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- โค้ดฟอร์มพร้อมไฮไลต์ -->
+        <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-5 text-sm text-slate-100 overflow-x-auto leading-relaxed">
+<pre><code><span class="text-sky-400">&lt;form</span> <span class="text-amber-300">action</span>=<span class="text-emerald-300">"/submit"</span> <span class="text-amber-300">method</span>=<span class="text-emerald-300">"POST"</span><span class="text-sky-400">&gt;</span>
+
+  <span class="text-slate-400">&lt;!-- 1. ช่องกรอกชื่อ --&gt;</span>
+  <span class="text-rose-400">&lt;div&gt;</span>
+    <span class="text-purple-400">&lt;label</span> <span class="text-amber-300">for</span>=<span class="text-emerald-300">"fullname"</span><span class="text-purple-400">&gt;</span>ชื่อ-นามสกุล<span class="text-purple-400">&lt;/label&gt;</span>
+    <span class="text-emerald-400">&lt;input</span> <span class="text-amber-300">type</span>=<span class="text-emerald-300">"text"</span> <span class="text-amber-300">id</span>=<span class="text-emerald-300">"fullname"</span> <span class="text-amber-300">name</span>=<span class="text-emerald-300">"fullname"</span> <span class="text-amber-300">required</span><span class="text-emerald-400">&gt;</span>
+  <span class="text-rose-400">&lt;/div&gt;</span>
+
+  <span class="text-slate-400">&lt;!-- 2. ตัวเลือกแบบเลื่อนลง (Dropdown) --&gt;</span>
+  <span class="text-rose-400">&lt;div&gt;</span>
+    <span class="text-purple-400">&lt;label</span> <span class="text-amber-300">for</span>=<span class="text-emerald-300">"topic"</span><span class="text-purple-400">&gt;</span>หัวข้อที่ติดต่อ<span class="text-purple-400">&lt;/label&gt;</span>
+    <span class="text-amber-400">&lt;select</span> <span class="text-amber-300">id</span>=<span class="text-emerald-300">"topic"</span> <span class="text-amber-300">name</span>=<span class="text-emerald-300">"topic"</span><span class="text-amber-400">&gt;</span>
+      <span class="text-amber-400">&lt;option</span> <span class="text-amber-300">value</span>=<span class="text-emerald-300">"general"</span><span class="text-amber-400">&gt;</span>สอบถามข้อมูลทั่วไป<span class="text-amber-400">&lt;/option&gt;</span>
+    <span class="text-amber-400">&lt;/select&gt;</span>
+  <span class="text-rose-400">&lt;/div&gt;</span>
+
+  <span class="text-slate-400">&lt;!-- 3. ปุ่มส่งข้อมูล --&gt;</span>
+  <span class="text-indigo-400">&lt;button</span> <span class="text-amber-300">type</span>=<span class="text-emerald-300">"submit"</span><span class="text-indigo-400">&gt;</span>ส่งข้อมูล<span class="text-indigo-400">&lt;/button&gt;</span>
+
+<span class="text-sky-400">&lt;/form&gt;</span></code></pre>
+        </div>
+
+        <!-- คำอธิบายจุดสำคัญ (Attributes) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-100">
+            <h4 class="font-bold text-sky-900 mb-1">1. <code>action</code> และ <code>method</code> ใน &lt;form&gt;</h4>
+            <p class="text-sm text-sky-800">
+              <strong>action="/submit"</strong> คือปลายทาง (URL) ที่จะส่งข้อมูลไปประมวลผล ส่วน <strong>method="POST"</strong> คือวิธีการส่งข้อมูลแบบซ่อนไว้ในคำขอ (ปลอดภัยกว่าการส่งผ่าน URL)
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-purple-50 border border-purple-100">
+            <h4 class="font-bold text-purple-900 mb-1">2. ความสัมพันธ์ของ <code>for</code> และ <code>id</code></h4>
+            <p class="text-sm text-purple-800">
+              เมื่อตั้งค่า <code>&lt;label for="fullname"&gt;</code> ให้ตรงกับ <code>&lt;input id="fullname"&gt;</code> ผู้ใช้สามารถคลิกที่ข้อความ "ชื่อ-นามสกุล" แล้วเคอร์เซอร์จะกระโดดไปที่ช่องกรอกทันที
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+            <h4 class="font-bold text-emerald-900 mb-1">3. คุณสมบัติ <code>name</code> และ <code>required</code></h4>
+            <p class="text-sm text-emerald-800">
+              <strong>name</strong> คือชื่อตัวแปรที่จะส่งไปให้เซิร์ฟเวอร์รู้จัก ส่วน <strong>required</strong> คือคำสั่งบังคับว่าห้ามปล่อยช่องนี้ว่างก่อนกดส่ง
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- บทที่ 4: สนามทดลองเขียนโค้ด (Interactive Live Code Playground) -->
+    <section id="playground" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="bg-indigo-600 text-white w-8 h-8 rounded-lg flex items-center justify-center font-bold">4</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">สนามทดลองเขียนโค้ดจริง (Live Editor)</h2>
+          </div>
+          <p class="text-slate-600 text-sm sm:text-base">
+            ลองแก้ไขโค้ดทางฝั่งซ้าย (หรือเลือกตัวอย่างสำเร็จรูป) แล้วดูผลลัพธ์หน้าเว็บเปลี่ยนไปแบบเรียลไทม์ทางฝั่งขวา!
+          </p>
+        </div>
+
+        <!-- ปุ่มเลือกเทมเพลตตัวอย่าง -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="loadTemplate('card')" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition shadow-sm">
+            ตัวอย่าง: การ์ดแนะนำตัว
+          </button>
+          <button onclick="loadTemplate('form')" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition shadow-sm">
+            ตัวอย่าง: แบบฟอร์มติดต่อ
+          </button>
+        </div>
+      </div>
+
+      <!-- พื้นที่แบ่ง 2 ฝั่ง: ช่องเขียนโค้ด vs หน้าจอแสดงผล -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 bg-slate-900 p-4 sm:p-6 rounded-3xl shadow-xl">
+        <!-- ฝั่งซ้าย: Editor -->
+        <div class="flex flex-col">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">พื้นที่เขียนโค้ด HTML + CSS</span>
+            <button onclick="runCode()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs px-3 py-1 rounded-lg transition">
+              ▶ รันโค้ด
+            </button>
+          </div>
+          <textarea id="code-input" oninput="runCode()" spellcheck="false" class="code-editor w-full h-96 bg-slate-950 text-emerald-300 p-4 rounded-2xl border border-slate-800 focus:border-indigo-500 focus:outline-none text-sm leading-relaxed resize-none"></textarea>
+        </div>
+
+        <!-- ฝั่งขวา: Live Preview -->
+        <div class="flex flex-col">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">ผลลัพธ์หน้าเว็บจริง (Preview)</span>
+            <span class="text-xs text-slate-400">อัปเดตอัตโนมัติ</span>
+          </div>
+          <div class="w-full h-96 bg-white rounded-2xl overflow-hidden border border-slate-700">
+            <iframe id="preview-frame" title="ผลลัพธ์โค้ด" class="w-full h-full border-0"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ส่วนท้ายเว็บ (Footer) -->
+  <footer class="bg-slate-900 text-slate-400 py-10 mt-20 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+      <p class="text-white font-semibold">CodeStep - สื่อการเรียนรู้การเขียนเว็บไซต์เบื้องต้น</p>
+      <p class="text-sm">ฝึกฝนทุกวัน เริ่มจากแท็กพื้นฐาน แล้วคุณจะสร้างเว็บไซต์ที่สวยงามได้ด้วยตัวเอง</p>
+    </div>
+  </footer>
+
+  <!-- กล่องแจ้งเตือนแบบนุ่มนวล (แทนการใช้ alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    คัดลอกโค้ดเรียบร้อยแล้ว!
+  </div>
+
+  <script>
+    // ข้อมูลคลังคำศัพท์แท็ก HTML สำหรับแสดงในการ์ดบทที่ 2
+    const htmlTagsData = [
+      {
+        tag: "<h1> ถึง <h6>",
+        category: "text",
+        categoryName: "ข้อความและหัวข้อ",
+        title: "หัวข้อเรื่อง (Heading)",
+        desc: "ใช้กำหนดหัวข้อของเนื้อหา โดย <h1> จะมีขนาดใหญ่และสำคัญที่สุด ไล่เล็กลงไปจนถึง <h6>",
+        example: "<h1>หัวข้อหลักของหน้า</h1>"
+      },
+      {
+        tag: "<p>",
+        category: "text",
+        categoryName: "ข้อความและหัวข้อ",
+        title: "ย่อหน้า (Paragraph)",
+        desc: "ใช้สำหรับเขียนข้อความทั่วไปเป็นย่อหน้า เบราว์เซอร์จะเว้นระยะห่างบนและล่างให้อัตโนมัติ",
+        example: "<p>ข้อความอธิบายรายละเอียดเนื้อหา</p>"
+      },
+      {
+        tag: "<a>",
+        category: "text",
+        categoryName: "ข้อความและหัวข้อ",
+        title: "ลิงก์เชื่อมโยง (Anchor)",
+        desc: "สร้างลิงก์สำหรับคลิกไปยังหน้าเว็บอื่น โดยระบุปลายทางไว้ในแอตทริบิวต์ href",
+        example: '<a href="https://google.com">ไปที่ Google</a>'
+      },
+      {
+        tag: "<div>",
+        category: "layout",
+        categoryName: "จัดโครงสร้าง",
+        title: "กล่องแบ่งส่วน (Division)",
+        desc: "เปรียบเสมือนกล่องเปล่าๆ ที่ใช้จัดกลุ่มเนื้อหาเข้าด้วยกัน เพื่อนำไปจัดหน้าตาด้วย CSS ได้ง่าย",
+        example: '<div class="box">เนื้อหาภายในกล่อง</div>'
+      },
+      {
+        tag: "<img>",
+        category: "layout",
+        categoryName: "จัดโครงสร้าง",
+        title: "รูปภาพ (Image)",
+        desc: "ใช้แทรกรูปภาพลงในหน้าเว็บ เป็นแท็กเดี่ยว (ไม่มีแท็กปิด) ระบุที่อยู่ภาพด้วย src",
+        example: '<img src="cat.jpg" alt="รูปแมว">'
+      },
+      {
+        tag: "<form>",
+        category: "form",
+        categoryName: "แบบฟอร์มรับข้อมูล",
+        title: "ครอบแบบฟอร์ม (Form)",
+        desc: "เป็นพื้นที่ครอบช่องกรอกข้อมูลทั้งหมด เพื่อรวบรวมข้อมูลส่งไปยังเซิร์ฟเวอร์เมื่อกดปุ่มส่ง",
+        example: '<form action="/save" method="POST">...</form>'
+      },
+      {
+        tag: "<label>",
+        category: "form",
+        categoryName: "แบบฟอร์มรับข้อมูล",
+        title: "ป้ายกำกับช่องกรอก (Label)",
+        desc: "อธิบายว่าช่องกรอกข้อมูลนั้นคืออะไร ช่วยให้ผู้ใช้เข้าใจง่ายและคลิกเลือกช่องกรอกได้สะดวก",
+        example: '<label for="name">ชื่อของคุณ</label>'
+      },
+      {
+        tag: "<input>",
+        category: "form",
+        categoryName: "แบบฟอร์มรับข้อมูล",
+        title: "ช่องรับข้อมูล (Input)",
+        desc: "ช่องให้ผู้ใช้พิมพ์ข้อความ ตัวเลข อีเมล หรือรหัสผ่าน โดยเปลี่ยนรูปแบบตามค่า type",
+        example: '<input type="text" placeholder="พิมพ์ชื่อ...">'
+      },
+      {
+        tag: "<select> & <option>",
+        category: "form",
+        categoryName: "แบบฟอร์มรับข้อมูล",
+        title: "รายการแบบเลื่อนลง (Dropdown)",
+        desc: "สร้างเมนูให้ผู้ใช้คลิกเลือกตัวเลือกที่กำหนดไว้ โดย <option> คือแต่ละตัวเลือกด้านใน",
+        example: '<select><option>ตัวเลือกที่ 1</option></select>'
+      },
+      {
+        tag: "<textarea>",
+        category: "form",
+        categoryName: "แบบฟอร์มรับข้อมูล",
+        title: "กล่องข้อความหลายบรรทัด",
+        desc: "คล้ายกับ input แต่ขยายขนาดได้ เหมาะสำหรับให้พิมพ์ข้อความยาวๆ เช่น ที่อยู่ หรือรายละเอียด",
+        example: '<textarea rows="4"></textarea>'
+      },
+      {
+        tag: "<button>",
+        category: "form",
+        categoryName: "แบบฟอร์มรับข้อมูล",
+        title: "ปุ่มกด (Button)",
+        desc: "สร้างปุ่มสำหรับคลิกสั่งงาน เช่น ปุ่มส่งฟอร์ม (type='submit') หรือปุ่มล้างข้อมูล",
+        example: '<button type="submit">บันทึกข้อมูล</button>'
+      }
+    ];
+
+    // ฟังก์ชันสร้างการ์ดแสดงคำศัพท์แท็ก
+    function renderTags(filter = 'all') {
+      const grid = document.getElementById('tags-grid');
+      grid.innerHTML = '';
+
+      const filtered = filter === 'all'
+        ? htmlTagsData
+        : htmlTagsData.filter(item => item.category === filter);
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <code class="bg-indigo-50 text-indigo-700 font-bold px-3 py-1 rounded-lg text-sm">${escapeHtml(item.tag)}</code>
+              <span class="text-xs text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">${item.categoryName}</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-lg mb-1">${item.title}</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">${item.desc}</p>
+          </div>
+          <div class="bg-slate-900 text-emerald-300 p-3 rounded-xl text-xs font-mono overflow-x-auto">
+            ${escapeHtml(item.example)}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ฟังก์ชันกรองหมวดหมู่แท็ก
+    function filterTags(category) {
+      // อัปเดตสีปุ่มที่ถูกเลือก
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white');
+        btn.classList.add('bg-white', 'text-slate-600');
+      });
+      event.target.classList.remove('bg-white', 'text-slate-600');
+      event.target.classList.add('bg-indigo-600', 'text-white');
+
+      renderTags(category);
+    }
+
+    // ฟังก์ชันแปลงเครื่องหมาย < > ให้แสดงผลเป็นตัวอักษรในหน้าเว็บได้ถูกต้อง
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // เทมเพลตตัวอย่างสำหรับสนามทดลองเขียนโค้ด
+    const templates = {
+      card: `<!DOCTYPE html>
+<html lang="th">
+<head>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 320px;
+      text-align: center;
+    }
+    h2 { color: #1e293b; margin-bottom: 8px; }
+    p { color: #64748b; font-size: 14px; line-height: 1.5; }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 20px;
+      background: #4f46e5;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>สวัสดี! ฉันกำลังหัดเขียนโค้ด</h2>
+    <p>ลองแก้ไขข้อความ หรือเปลี่ยนสีปุ่มในโค้ดฝั่งซ้ายดูสิ ผลลัพธ์จะเปลี่ยนทันทีเลย!</p>
+    <a href="#" class="btn">ทักทายฉัน</a>
+  </div>
+</body>
+</html>`,
+
+      form: `<!DOCTYPE html>
+<html lang="th">
+<head>
+  <style>
+    body { font-family: sans-serif; padding: 16px; background: #f8fafc; }
+    .form-box {
+      background: white; padding: 20px; border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .group { margin-bottom: 12px; }
+    label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 14px; }
+    input, select {
+      width: 100%; padding: 8px; border: 1px solid #cbd5e1;
+      border-radius: 6px; box-sizing: border-box;
+    }
+    button {
+      width: 100%; padding: 10px; background: #2563eb;
+      color: white; border: none; border-radius: 6px;
+      font-size: 15px; cursor: pointer; margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h3>แบบฟอร์มติดต่อ</h3>
+    <form onsubmit="event.preventDefault(); this.innerHTML='<p style=color:green;font-weight:bold;>ส่งข้อมูลสำเร็จแล้ว!</p>';">
+      <div class="group">
+        <label for="name">ชื่อ-นามสกุล</label>
+        <input type="text" id="name" placeholder="กรอกชื่อของคุณ" required>
+      </div>
+      <div class="group">
+        <label for="topic">หัวข้อ</label>
+        <select id="topic">
+          <option>สอบถามข้อมูลทั่วไป</option>
+          <option>สั่งซื้อสินค้า</option>
+        </select>
+      </div>
+      <button type="submit">ส่งข้อมูล</button>
+    </form>
+  </div>
+</body>
+</html>`
+    };
+
+    // โหลดเทมเพลตลงในช่องเขียนโค้ด
+    function loadTemplate(type) {
+      const editor = document.getElementById('code-input');
+      editor.value = templates[type];
+      runCode();
+    }
+
+    // แสดงผลลัพธ์โค้ดลงใน iframe
+    function runCode() {
+      const code = document.getElementById('code-input').value;
+      const previewFrame = document.getElementById('preview-frame');
+      const previewDoc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+      previewDoc.open();
+      previewDoc.write(code);
+      previewDoc.close();
+    }
+
+    // ฟังก์ชันคัดลอกโค้ดตัวอย่าง
+    function copySampleCode(elementId, btnElement) {
+      const text = document.getElementById(elementId).innerText;
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = text;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempTextArea);
+
+      // แสดงการแจ้งเตือน
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    // เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บเสร็จ
+    window.onload = function() {
+      renderTags('all');
+      loadTemplate('card');
+    };
+  </script>
+</body>
+</html>
